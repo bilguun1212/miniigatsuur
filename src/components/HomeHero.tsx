@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { TREE_STYLES, NEW_TREE_PRICE, fmtMNT, getOrnament, type TreeStyle } from "@/lib/catalog";
 import { PayModal, type PayRequest } from "./PayModal";
+import { track } from "@/lib/pixel";
 import { slotFor, TOPPER } from "@/lib/layout";
 import { OrnamentIcon } from "./OrnamentIcon";
 import { TreeArt, Snow } from "./TreeArt";
@@ -55,7 +56,7 @@ export function HomeHero({ trees }: { trees: MyTree[]; pass?: boolean }) {
     const r = await fetch("/api/trees", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ownerName: name, baseTreeStyle: style.id }) });
     const j = await r.json();
     setBusy(false);
-    if (r.ok) return router.push(`/t/${j.slug}`);
+    if (r.ok) { track("CompleteRegistration", { content_name: "tree", value: 0, currency: "MNT" }); return router.push(`/t/${j.slug}`); }
     setErr(j.error || "Алдаа гарлаа");
   }
 

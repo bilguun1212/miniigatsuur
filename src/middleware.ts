@@ -26,5 +26,5 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   // Payment webhooks are server-to-server, it needs no session.
-  matcher: ["/((?!_next/|favicon.ico|api/qpay/webhook|api/byl/webhook).*)"],
+  matcher: ["/((?!_next/|favicon.ico|og/|api/qpay/webhook|api/byl/webhook|.*opengraph-image).*)"],
 };

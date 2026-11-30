@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal } from "./Modal";
 import { fmtMNT } from "@/lib/catalog";
+import { track } from "@/lib/pixel";
 
 export interface PayRequest {
   targetType: "ornament" | "frame" | "early_unlock" | "all_access" | "tree";
@@ -45,6 +46,7 @@ export function PayModal({ req, onClose, onPaid }: { req: PayRequest | null; onC
       if (cancelled) return;
       if (!r.ok) return setErr(j.error || "Алдаа гарлаа");
       setInv(j); setStatus("pending");
+      track("InitiateCheckout", { value: j.amountMNT, currency: "MNT", content_name: j.description, content_type: req.targetType });
     })().catch(() => !cancelled && setErr("Сүлжээний алдаа"));
     return () => { cancelled = true; };
   }, [req]);
@@ -55,7 +57,11 @@ export function PayModal({ req, onClose, onPaid }: { req: PayRequest | null; onC
     try {
       const r = await fetch("/api/qpay/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ txId: inv.txId, simulate }) });
       const j = await r.json();
-      if (j.status === "paid") { setStatus("paid"); onPaid({ slug: inv.slug }); }
+      if (j.status === "paid") {
+        setStatus("paid");
+        track("Purchase", { value: inv.amountMNT, currency: "MNT", content_name: inv.description });
+        onPaid({ slug: inv.slug });
+      }
       if (j.status === "failed") setErr("Төлбөр амжилтгүй боллоо");
     } finally { busy.current = false; }
   }, [inv, onPaid]);

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { Tree } = await import("@/models/Tree");
   const t = await Tree.findOne({ slug: (await params).slug }, { ownerName: 1 }).lean();
   const title = t ? `${t.ownerName}-ийн гацуурт чимэглэл өлгөөрэй 🎄` : "Миний Гацуур";
-  return { title, openGraph: { title, description: "Мэндчилгээгээ үлдээгээрэй — шинэ оны шөнө 00:00 цагт нээгдэнэ." } };
+  return { title, openGraph: { title, description: "Мэндчилгээгээ үлдээгээрэй — шинэ оны 00:00 цагт нээгдэнэ." } };
 }
 
 export default async function TreePage({ params }: Props) {
