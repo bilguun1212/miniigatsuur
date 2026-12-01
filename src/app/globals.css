@@ -52,6 +52,14 @@ body { background: var(--color-night); color: #10223a; -webkit-tap-highlight-col
 .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
 .glint { transform-box: fill-box; transform-origin: center; animation: glint 2.6s ease-in-out infinite; }
 
+/* music player */
+@keyframes eq { 0%,100% { height: 25% } 50% { height: 100% } }
+@keyframes music-spin { to { transform: rotate(360deg) } }
+@keyframes hint-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+.eq-bar { height: 40%; animation: eq .7s ease-in-out infinite; }
+.music-spin { transform-origin: 50% 54%; animation: music-spin 8s linear infinite; }
+.music-hint { animation: pop-in .35s cubic-bezier(.2,1.4,.4,1) both, hint-bob 1.6s ease-in-out .4s infinite; }
+
 .fx-swing { transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite; }
 .fx-pulse { animation: pulse-soft 1.8s ease-in-out infinite; }
 .fx-glow { animation: glow 2.4s ease-in-out infinite; }
@@ -65,7 +73,7 @@ body { background: var(--color-night); color: #10223a; -webkit-tap-highlight-col
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-swing, .fx-pulse, .fx-glow, .fx-sparkle .spark, .twinkle, .snowflake-fall, .pop-in, .flicker, .floaty, .aurora, .ghost, .tree-in-right, .tree-in-left, .tree-rise, .orn-drop, .alive, .blink, .glint { animation: none !important; }
+  .fx-swing, .fx-pulse, .fx-glow, .fx-sparkle .spark, .twinkle, .snowflake-fall, .pop-in, .flicker, .floaty, .aurora, .ghost, .tree-in-right, .tree-in-left, .tree-rise, .orn-drop, .alive, .blink, .glint, .eq-bar, .music-spin, .music-hint { animation: none !important; }
 }
 
 /* festive cards: cream with candy-cane striped border */
