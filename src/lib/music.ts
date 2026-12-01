@@ -4,8 +4,8 @@
 
 export const TRACK = {
   src: "/music/song.mp3",
-  title: "Christmas Miracle",
-  artist: "Malena Stark feat. Easton",
+  title: "MistleToe",
+ 
 };
 
 const VOLUME = 0.5;
