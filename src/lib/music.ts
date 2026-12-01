@@ -4,10 +4,9 @@
 
 export const TRACK = {
   src: "/music/song.mp3",
-  title: "MistleToe",
- 
+  title: "Mistletoe",
+  artist: "Justin Bieber",
 };
-
 const VOLUME = 0.5;
 
 /** playing: sound is on · armed: waiting for the first tap (browser blocked autoplay) · ready: file found */
