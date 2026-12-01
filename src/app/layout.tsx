@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { MetaPixel } from "@/components/MetaPixel";
+import { MusicToggle } from "@/components/MusicToggle";
 
 const description = "Өөрийн гацуураа үүсгээд холбоосоо хуваалц. Хайртай хүмүүсийн мэндчилгээ шинэ оны 00:00 цагт нээгдэнэ.";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-dvh font-sans antialiased">
         {children}
+        <MusicToggle />
         <MetaPixel />
       </body>
     </html>
